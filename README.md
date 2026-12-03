@@ -18,18 +18,28 @@ All models use the same data split, loss (cross-entropy + Dice), optimiser and e
 
 ## Results (validation patients, Dice)
 
-First run (80 patients, 30 epochs):
+All four models were trained under identical conditions: 120 BraTS 2020 patients, patient-level 80/20 split,
+50 epochs, Dice + cross-entropy loss, 64 x 64 x 64 volumes.
 
-| Model | WT | TC | ET | Mean |
-|---|---|---|---|---|
-| 3D U-Net | 0.8530 | 0.7016 | 0.6569 | 0.7372 |
-| Basic 3D CNN | 0.7949 | 0.6172 | 0.6202 | 0.6774 |
-| Attention 3D CNN | 0.7711 | 0.5953 | 0.6180 | 0.6615 |
+| Rank | Model | WT | TC | ET | Mean |
+|---|---|---|---|---|---|
+| 1 | **Attention ResU-Net 3D** | 0.8848 | 0.7670 | 0.6709 | **0.7743** |
+| 2 | 3D U-Net | 0.8799 | 0.7491 | 0.6688 | 0.7659 |
+| 3 | Attention 3D CNN | 0.8486 | 0.6820 | 0.6563 | 0.7290 |
+| 4 | Basic 3D CNN | 0.8436 | 0.6705 | 0.6515 | 0.7219 |
 
-Second run with the Attention ResU-Net 3D added (120 patients, 50 epochs): *add your table here after training*.
+WT = whole tumor, TC = tumor core, ET = enhancing tumor.
 
-WT = whole tumor, TC = tumor core, ET = enhancing tumor. Scores come from a small held-out validation split at
-64 x 64 x 64 resolution, so they are **not** comparable with BraTS leaderboard scores.
+Key findings:
+- The Attention ResU-Net 3D is best on all three regions and gains 0.0524 mean Dice over the Basic 3D CNN.
+- Both U-Net style models beat the two plain 3D CNNs, mainly on tumor core. This supports the value of an
+  encoder-decoder with skip connections.
+- The gap between the top two models is small (0.0084 mean Dice) and comes from only 16 validation patients,
+  so it should not be read as a firm ranking.
+- Enhancing tumor is the hardest region for every model. It is small, and shrinking scans to 64^3 removes detail.
+
+These scores come from a small held-out validation split at reduced resolution, so they are **not** comparable
+with BraTS leaderboard scores.
 
 ## Repository layout
 
